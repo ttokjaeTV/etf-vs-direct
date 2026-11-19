@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="https://ttokjaetv.github.io/member-lock.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico">
 <title>국내상장 해외ETF vs 미국 직투 세후 비교 계산기 · 똑재TV</title>
 <meta name="description" content="일반계좌에서 국내상장 미국 ETF와 미국 주식·ETF 직접 투자 중 어느 쪽이 세후로 더 남는지 보유 기간 전체로 비교합니다. 배당세·매매차익 15.4% vs 양도세 22%·250만원 공제, 금융소득종합과세·건보료까지 2026년 기준.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -132,6 +133,10 @@
   .chart-subtitle { font-size: 13px; color: var(--ink-mute); font-weight: 500; margin-bottom: 18px; line-height: 1.6; }
   .chart-container { position: relative; height: 380px; width: 100%; }
 
+  .scroll-hint { display: none; margin: 12px 0 -8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-mute); }
+  @media (max-width: 827px) { .scroll-hint.sh-827 { display: block; } }
+  @media (max-width: 1130px) { .scroll-hint.sh-1130 { display: block; } }
+  .scroll-hint:has(+ .tjl-box) { display: none !important; }
   .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 12px; }
   .data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
   .data-table th { background: var(--bg-alt); padding: 12px 10px; text-align: right; font-weight: 700; color: var(--ink-soft); font-size: 11.5px; border-bottom: 1.5px solid var(--border); white-space: nowrap; }
@@ -485,6 +490,7 @@
     <div class="step-label"><div class="step-line"></div><span class="step-text">나눠 팔면?</span></div>
     <h3 class="chart-title">한 번에 vs 나눠서 팔 때</h3>
     <p class="chart-subtitle" id="split-subtitle">-</p>
+    <p class="scroll-hint sh-827" aria-hidden="true">← 옆으로 밀어 보세요 →</p>
     <div class="table-wrap" style="margin-top:0;" data-member="나눠 팔기 비교 표">
       <table class="data-table split-table">
         <thead><tr><th>매도 방식</th><th>ETF 세금·건보료</th><th>직투 세금·건보료</th><th>ETF 세후 총수령</th><th>직투 세후 총수령</th><th>세후로 더 남는 쪽</th></tr></thead>
@@ -501,6 +507,7 @@
       <button type="button" class="dl-btn" id="dl-xlsx" data-member-click="엑셀 내려받기">엑셀(.xlsx) 내려받기</button>
       <span class="dl-note">엑셀에는 연도별 표, 분할 매도 비교, 입력 조건이 함께 들어갑니다 (원 단위 숫자)</span>
     </div>
+    <p class="scroll-hint sh-1130" aria-hidden="true">← 옆으로 밀어 보세요 →</p>
     <div class="table-wrap" data-member="연도별 세금 표">
       <table class="data-table yr-table">
         <thead><tr><th>연차</th><th>배당·분배금</th><th>매도 차익</th><th>ETF 원천징수 <span data-rule="FIN_INCOME.withholdingWithLocal*100">15.4</span>%</th><th>ETF 종합과세·건보 추가</th><th>ETF 합계</th><th>직투 배당세 <span data-rule="FIN_INCOME.usWithholding*100">15</span>%</th><th>직투 종합과세·건보 추가</th><th>직투 양도세 <span data-rule="OVERSEAS_STOCK.rate*100">22</span>%</th><th>직투 합계</th></tr></thead>
